@@ -36,6 +36,11 @@ public class AdjustAdobeExtensionConfig {
     private String defaultTracker;
 
     /**
+     * Whether the Adjust SDK should start in first session delay mode.
+     */
+    private boolean isFirstSessionDelayEnabled;
+
+    /**
      * Callback to listen for attribution change.
      */
     private OnAttributionChangedListener onAttributionChangedListener;
@@ -64,6 +69,14 @@ public class AdjustAdobeExtensionConfig {
      */
     public void setDefaultTracker(String defaultTracker) {
         this.defaultTracker = defaultTracker;
+    }
+
+    /**
+     * Method to start the Adjust SDK in first session delay mode.
+     * Nothing is sent until Adjust.endFirstSessionDelay() is called.
+     */
+    public void enableFirstSessionDelay() {
+        this.isFirstSessionDelayEnabled = true;
     }
 
     /**
@@ -103,6 +116,13 @@ public class AdjustAdobeExtensionConfig {
      */
     public String getDefaultTracker() {
         return defaultTracker;
+    }
+
+    /**
+     * Method to check whether first session delay mode is enabled.
+     */
+    public boolean isFirstSessionDelayEnabled() {
+        return isFirstSessionDelayEnabled;
     }
 
     /**

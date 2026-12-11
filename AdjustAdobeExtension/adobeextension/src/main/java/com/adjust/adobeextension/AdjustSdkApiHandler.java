@@ -220,6 +220,10 @@ class AdjustSdkApiHandler {
 
         adjustConfig.setDefaultTracker(adjustAdobeExtensionConfig.getDefaultTracker());
 
+        if (adjustAdobeExtensionConfig.isFirstSessionDelayEnabled()) {
+            adjustConfig.enableFirstSessionDelay();
+        }
+
         adjustConfig.setOnAttributionChangedListener(new OnAttributionChangedListener() {
             @Override
             public
